@@ -1,7 +1,9 @@
 import { create } from 'zustand';
-import translations from './translations';
+import { local } from './lib/storage';
 
 type Language = 'en' | 'bg';
+
+const LANGUAGE_KEY = 'ah-language';
 
 interface LanguageState {
   language: Language;
@@ -9,12 +11,9 @@ interface LanguageState {
 }
 
 export const useLanguageStore = create<LanguageState>((set) => ({
-  language: 'bg',
-  setLanguage: (lang) => set({ language: lang }),
+  language: local.get(LANGUAGE_KEY) === 'en' ? 'en' : 'bg',
+  setLanguage: (language) => {
+    local.set(LANGUAGE_KEY, language);
+    set({ language });
+  },
 }));
-
-// Type-safe way to access translations
-export const useTranslations = () => {
-  const { language } = useLanguageStore();
-  return translations[language];
-};

@@ -2,25 +2,27 @@ import { Car, Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguageStore } from '../store';
 import translations from '../translations';
+import { useCopy } from '../copy';
+import { CONTACT_EMAIL } from '../lib/config';
 
 export function Footer() {
   const { language } = useLanguageStore();
   const t = translations[language];
+  const portalName = useCopy().portal.nav;
 
   const navigation = {
     solutions: [
       { name: t.navigation.api, href: '/api' },
       { name: t.navigation.customWebsite, href: '/custom-website' },
       { name: t.navigation.auctionExtension, href: '/auction-extension' },
+      { name: portalName, href: '/portal' },
     ],
     company: [
       { name: t.footer.about, href: '/about' },
-      { name: t.footer.blog, href: '#' },
-      { name: t.footer.contact, href: '#' },
+      { name: t.footer.contact, href: `mailto:${CONTACT_EMAIL}` },
     ],
     legal: [
-      { name: t.footer.privacy, href: '#' },
-      { name: t.footer.terms, href: '#' },
+      { name: t.footer.privacy, href: '/privacy' },
     ],
   };
 
@@ -44,7 +46,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2 text-gray-300">
                 <Mail className="h-5 w-5" />
-                <span>mnt.developer24@gmail.com</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a>
               </div>
               <div className="flex items-center gap-2 text-gray-300">
                 <MapPin className="h-5 w-5" />
@@ -61,9 +63,7 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.solutions.map((item) => (
                     <li key={item.name}>
-                      <Link to={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
-                        {item.name}
-                      </Link>
+                      <FooterLink {...item} />
                     </li>
                   ))}
                 </ul>
@@ -75,9 +75,7 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.company.map((item) => (
                     <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
-                        {item.name}
-                      </a>
+                      <FooterLink {...item} />
                     </li>
                   ))}
                 </ul>
@@ -91,9 +89,7 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.legal.map((item) => (
                     <li key={item.name}>
-                      <a href={item.href} className="text-sm leading-6 text-gray-300 hover:text-white">
-                        {item.name}
-                      </a>
+                      <FooterLink {...item} />
                     </li>
                   ))}
                 </ul>
@@ -108,5 +104,18 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterLink({ name, href }: { name: string; href: string }) {
+  const className = 'text-sm leading-6 text-gray-300 hover:text-white';
+  return href.startsWith('/') ? (
+    <Link to={href} className={className}>
+      {name}
+    </Link>
+  ) : (
+    <a href={href} className={className}>
+      {name}
+    </a>
   );
 }

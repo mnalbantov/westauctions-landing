@@ -37,7 +37,7 @@ export function ApiDocsPage() {
 
   if (loading) {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
           <p className="text-gray-600">{t.loading}</p>
@@ -47,7 +47,7 @@ export function ApiDocsPage() {
   }
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary-700 to-primary-900 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -149,11 +149,11 @@ export function ApiDocsPage() {
                 showExtensions={true}
                 showCommonExtensions={true}
                 tryItOutEnabled={true}
-                requestInterceptor={(request) => {
+                requestInterceptor={(request: unknown) => {
                   // Add custom styling or modify requests here
                   return request;
                 }}
-                onComplete={(system) => {
+                onComplete={() => {
                   // Custom styling after SwaggerUI loads
                   const style = document.createElement('style');
                   style.textContent = `

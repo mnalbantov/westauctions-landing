@@ -7,8 +7,4 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
-  server: {
-    // Handle client-side routing during development
-    historyApiFallback: true,
-  },
 });

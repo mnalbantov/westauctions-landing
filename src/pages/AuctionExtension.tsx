@@ -1,4 +1,5 @@
-import { Monitor, Users, Clock, Shield, ArrowRight, Share2, MessageSquareMore, Sparkles, BrainCircuit, Layout, Smartphone, Globe, Car } from 'lucide-react';
+import { Monitor, Users, Clock, Shield, ArrowRight, Share2, MessageSquareMore, BrainCircuit, Layout, Smartphone, Globe, Car } from 'lucide-react';
+import { EnquiryButton } from '../components/EnquiryButton';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
 
@@ -15,7 +16,7 @@ export function AuctionExtension() {
   }
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-700 to-primary-900 py-24">
         <div className="absolute inset-0 overflow-hidden">
@@ -33,9 +34,14 @@ export function AuctionExtension() {
             <p className="text-xl text-gray-200 max-w-3xl mx-auto mb-8">
               {t.hero.subtitle}
             </p>
-            <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2 mx-auto">
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/auction-dec/" target="_blank"> {t.hero.download}</a> <ArrowRight className="w-5 h-5" />
-            </button>
+            <a
+              href="https://addons.mozilla.org/en-US/firefox/addon/auction-dec/"
+              target="_blank"
+              rel="noopener"
+              className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2"
+            >
+              {t.hero.download} <ArrowRight className="w-5 h-5" />
+            </a>
           </div>
         </div>
       </section>
@@ -295,10 +301,10 @@ export function AuctionExtension() {
             <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
               {t.cta.subtitle}
             </p>
-            <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+            <EnquiryButton service={2} className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
               <Shield className="w-5 h-5" />
               <a href="https://addons.mozilla.org/en-US/firefox/addon/auction-dec/" target="_blank">{t.cta.action}</a>
-            </button>
+            </EnquiryButton>
           </div>
         </div>
       </section>
@@ -306,7 +312,7 @@ export function AuctionExtension() {
   );
 }
 
-function FeatureItem({ icon, title, description }) {
+function FeatureItem({ icon, title, description }: { icon: JSX.Element; title: string; description: string }) {
   return (
     <div className="flex gap-4 items-start">
       <div className="bg-primary-50 p-2 rounded-lg">
@@ -320,7 +326,7 @@ function FeatureItem({ icon, title, description }) {
   );
 }
 
-function FeatureCard({ image, title, description }) {
+function FeatureCard({ image, title, description }: { image: string; title: string; description: string }) {
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
       <div className="h-48 overflow-hidden">

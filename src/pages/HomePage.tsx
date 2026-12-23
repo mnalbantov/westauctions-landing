@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Car, Database, Globe2, BarChart3, Shield, ArrowRight, Code, CheckCircle2, Zap, Gauge } from 'lucide-react';
+import { Car, Database, Globe2, BarChart3, Shield, ArrowRight, Code, CheckCircle2, Zap, Gauge, KeyRound } from 'lucide-react';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
-import { GetStartedModal } from '../components/GetStartedModal';
+import { useCopy } from '../copy';
+import { EnquiryButton } from '../components/EnquiryButton';
 
 export function HomePage() {
   const { language } = useLanguageStore();
   const t = translations[language];
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const c = useCopy().home;
 
   const solutions = [
     {
@@ -35,14 +36,14 @@ export function HomePage() {
   ];
 
   const stats = [
-    { value: '50К+', label: 'Активни клиенти' },
-    { value: '100+', label: 'Партньори' },
-    { value: '1M+', label: 'API заявки месечно' },
-    { value: '99.9%', label: 'Надеждност' }
+    { value: '50К+', label: c.stats[0] },
+    { value: '100+', label: c.stats[1] },
+    { value: '1M+', label: c.stats[2] },
+    { value: '99.9%', label: c.stats[3] }
   ];
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-700 to-primary-900 py-32">
         <div className="absolute inset-0 overflow-hidden">
@@ -64,12 +65,9 @@ export function HomePage() {
               {t.hero.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button 
-                onClick={() => setIsModalOpen(true)}
-                className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold flex items-center gap-2 justify-center"
-              >
+              <EnquiryButton className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold flex items-center gap-2 justify-center">
                 {t.hero.getStarted} <ArrowRight className="w-5 h-5" />
-              </button>
+              </EnquiryButton>
               <Link
                 to="/api#pricing"
                 className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary-700 transition-colors flex items-center gap-2 justify-center"
@@ -95,13 +93,28 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Customer portal */}
+      <section className="bg-white pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 rounded-2xl bg-primary-50 p-8 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">{c.portalTitle}</h2>
+              <p className="mt-2 max-w-2xl text-gray-700">{c.portalText}</p>
+            </div>
+            <Link to="/portal" className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 py-3">
+              <KeyRound className="h-5 w-5" /> {c.portalButton}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Solutions Grid */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.features.title}</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Цялостни решения за вашите бизнес нужди при внос на превозни средства
+              {c.featuresSubtitle}
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -122,7 +135,7 @@ export function HomePage() {
                   </h3>
                   <p className="text-gray-600">{solution.description}</p>
                   <div className="mt-4 flex items-center text-primary-600 font-semibold">
-                    Научи повече <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
+                    {c.learnMore} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
                   </div>
                 </div>
               </Link>
@@ -137,23 +150,23 @@ export function HomePage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                С какво сме по-добри от другите?
+                {c.whyTitle}
               </h2>
               <div className="space-y-6">
                 <FeatureItem
                   icon={<Shield className="w-6 h-6" />}
-                  title="Иновативост и креативност"
-                  description="Използваме най-новите технологии и стандарти в индустрията"
+                  title={c.why[0].title}
+                  description={c.why[0].description}
                 />
                 <FeatureItem
                   icon={<Zap className="w-6 h-6" />}
-                  title="Изключително бързи"
-                  description="Актуализации в реално време и бърз пренос на данни"
+                  title={c.why[1].title}
+                  description={c.why[1].description}
                 />
                 <FeatureItem
                   icon={<Code className="w-6 h-6" />}
-                  title="Опитът в нужда"
-                  description="Познаваме добре проблемите и нуждите в индустрията,за да предложим най-добрите решения"
+                  title={c.why[2].title}
+                  description={c.why[2].description}
                 />
               </div>
             </div>
@@ -171,8 +184,8 @@ export function HomePage() {
                     <CheckCircle2 className="w-6 h-6 text-primary-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Без аналог</h4>
-                    <p className="text-sm text-gray-600">С доверие от лидерите в бранша и официална колаборция с търговите компании</p>
+                    <h4 className="font-semibold text-gray-900">{c.badgeTitle}</h4>
+                    <p className="text-sm text-gray-600">{c.badgeText}</p>
                   </div>
                 </div>
               </div>
@@ -185,24 +198,21 @@ export function HomePage() {
   <section className="py-20 bg-primary-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Готови ли сте да престуктурирате Бизнеса си?
+            {c.ctaTitle}
           </h2>
           <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Присъединете се сега и станете част от голямото ни семейство и партньорска мрежа.
+            {c.ctaText}
           </p>
-          <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold inline-flex items-center gap-2">
-            Стартирайте безплатно <ArrowRight className="w-5 h-5" />
-          </button>
+          <EnquiryButton className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-4 rounded-lg font-semibold inline-flex items-center gap-2">
+            {c.ctaButton} <ArrowRight className="w-5 h-5" />
+          </EnquiryButton>
         </div>
       </section>
-
-      {/* Get Started Modal */}
-      <GetStartedModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>
   );
 }
 
-function FeatureItem({ icon, title, description }) {
+function FeatureItem({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
     <div className="flex gap-4 items-start">
       <div className="bg-primary-50 p-3 rounded-lg text-primary-600">

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronRight, ChevronDown, Copy, Check } from 'lucide-react';
 
 interface JsonViewerProps {
-  data: any;
+  data: unknown;
   expanded?: boolean;
   depth?: number;
   maxDepth?: number;
@@ -18,7 +18,7 @@ export function JsonViewer({ data, expanded = false, depth = 0, maxDepth = 2 }: 
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const renderValue = (value: any, currentDepth: number): JSX.Element => {
+  const renderValue = (value: unknown, currentDepth: number): JSX.Element => {
     if (value === null) return <span className="text-gray-400">null</span>;
     if (typeof value === 'string') return <span className="text-emerald-600">"{value}"</span>;
     if (typeof value === 'number') return <span className="text-blue-600">{value}</span>;

@@ -1,4 +1,4 @@
-import { Bot, Zap, Clock, Shield, ArrowRight, Image, Play, ExternalLink } from 'lucide-react';
+import { Bot, Zap, Clock, Shield, ArrowRight } from 'lucide-react';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
 import { Gallery } from '../components/Gallery';
@@ -81,7 +81,7 @@ export function AutomationTools() {
   ];
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-700 to-primary-900 py-24">
         <div className="absolute inset-0 overflow-hidden">
