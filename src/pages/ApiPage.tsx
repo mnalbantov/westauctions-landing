@@ -1,8 +1,9 @@
-import { Code, Database, Globe2, Shield, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Code, Database, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { JsonViewer } from '../components/JsonViewer';
 import { RequestPackageModal } from '../components/RequestPackageModal';
+import { EnquiryButton } from '../components/EnquiryButton';
+import { useCopy } from '../copy';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
 
@@ -236,11 +237,11 @@ export function ApiPage() {
   const [selectedPackage, setSelectedPackage] = useState<{ name: string; price: string } | null>(null);
   const { language } = useLanguageStore();
   const t = translations[language];
+  const c = useCopy().api;
   
   const localizedPricingTiers = pricingTiers.map(tier => ({
     ...tier,
-    name: t.pricing.packages[tier.name.toLowerCase().replace(/\s+/g, '')].name,
-    features: t.pricing.packages[tier.name.toLowerCase().replace(/\s+/g, '')].features
+    ...t.pricing.packages[tier.name.toLowerCase().replace(/\s+/g, '') as keyof typeof t.pricing.packages]
   }));
 
   const getActiveJson = () => {
@@ -255,7 +256,7 @@ export function ApiPage() {
   };
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-700 to-primary-900 py-24">
         <div className="absolute inset-0 overflow-hidden">
@@ -273,9 +274,9 @@ export function ApiPage() {
             <p className="text-xl text-gray-200 max-w-3xl mx-auto mb-8">
               {t.api.hero.subtitle}
             </p>
-            <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2 mx-auto">
+            <EnquiryButton service={0} className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2 mx-auto">
               {t.api.hero.getApiKey} <ArrowRight className="w-5 h-5" />
-            </button>
+            </EnquiryButton>
           </div>
         </div>
       </section>
@@ -283,7 +284,7 @@ export function ApiPage() {
       {/* Sources Grid */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12">Налични данни от търгове</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">{c.sourcesTitle}</h2>
           <div className="grid md:grid-cols-4 gap-8">
             <SourceCard
               logo="https://companieslogo.com/img/orig/IAA_BIG-ff7e4abd.png?t=1720244492"
@@ -304,7 +305,7 @@ export function ApiPage() {
               vehicleCount="100K+"
             />
             <SourceCard
-              title="Дилърска мрежа"
+              title={c.dealers}
               description="Direct Dealer Inventory"
               vehicleCount="200K+"
             />
@@ -341,7 +342,7 @@ export function ApiPage() {
             <div className="p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Code className="w-5 h-5 text-primary-400" />
-                <h3 className="text-lg font-semibold text-white">Примерен отговор</h3>
+                <h3 className="text-lg font-semibold text-white">{c.sample}</h3>
               </div>
               <div className="bg-gray-950 rounded-lg p-6 text-white">
                 <JsonViewer data={getActiveJson()} expanded={false} maxDepth={3} />
@@ -352,7 +353,7 @@ export function ApiPage() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 bg-white">
+      <section id="pricing" className="scroll-mt-16 py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12">{t.pricing.title}</h2>
           <div className="grid md:grid-cols-4 gap-8">
@@ -382,7 +383,8 @@ export function ApiPage() {
   );
 }
 
-function SourceCard({ logo, title, description, vehicleCount }) {
+function SourceCard({ logo, title, description, vehicleCount }: { logo?: string; title: string; description: string; vehicleCount: string }) {
+  const c = useCopy().api;
   return (
     <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
       {logo ? (
@@ -394,12 +396,22 @@ function SourceCard({ logo, title, description, vehicleCount }) {
       )}
       <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
       <p className="text-gray-600 mb-4">{description}</p>
-      <div className="text-primary-600 font-semibold">{vehicleCount} автомобила</div>
+      <div className="text-primary-600 font-semibold">{vehicleCount} {c.vehicles}</div>
     </div>
   );
 }
 
-function PricingTier({ name, price, features, sources, highlighted = false, onSelect }) {
+interface PricingTierProps {
+  name: string;
+  price: string;
+  features: string[];
+  sources: string[];
+  highlighted?: boolean;
+  onSelect: () => void;
+}
+
+function PricingTier({ name, price, features, sources, highlighted = false, onSelect }: PricingTierProps) {
+  const c = useCopy().api;
   return (
     <div className={`rounded-xl p-8 ${
       highlighted
@@ -409,11 +421,11 @@ function PricingTier({ name, price, features, sources, highlighted = false, onSe
       <h3 className="text-2xl font-bold mb-4">{name}</h3>
       <div className="flex items-baseline mb-6">
         <span className="text-4xl font-bold">${price}</span>
-        <span className="ml-2">/месец</span>
+        <span className="ml-2">{c.perMonth}</span>
       </div>
       <div className="mb-6">
         <h4 className={`text-sm font-semibold mb-2 ${highlighted ? 'text-primary-100' : 'text-gray-500'}`}>
-          Включени Източници:
+          {c.includedSources}
         </h4>
         <ul className="space-y-1 text-sm mb-4">
           {sources.map((source, index) => (
@@ -440,7 +452,7 @@ function PricingTier({ name, price, features, sources, highlighted = false, onSe
             : 'bg-primary-600 text-white hover:bg-primary-700'
         }`}
       >
-        Заяви
+        {c.request}
       </button>
     </div>
   );

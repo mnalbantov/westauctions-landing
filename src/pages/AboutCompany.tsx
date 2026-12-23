@@ -1,29 +1,15 @@
-import { Monitor, Users, Clock, Shield, ArrowRight, Share2, MessageSquareMore, Sparkles, BrainCircuit, Layout, Smartphone, Globe, Car, Mail } from 'lucide-react';
+import { BrainCircuit, Layout, Globe, Car } from 'lucide-react';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
-import { useState } from 'react';
 
 export function AboutCompany() {
   const { language } = useLanguageStore();
   const t = translations[language]?.aboutCompany;
 
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    // Simulate form submission
-  };
-
   if (!t) return <div className="min-h-screen flex items-center justify-center text-gray-600 text-lg">Loading translations...</div>;
 
   return (
-    <div className="pt-16">
+    <div>
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4">
           <h1 className="text-4xl font-bold text-gray-900 text-center mb-6">{t.title}</h1>

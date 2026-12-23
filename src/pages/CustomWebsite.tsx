@@ -1,4 +1,5 @@
-import { Laptop, Palette, Gauge, ArrowRight, CheckCircle2, Zap, Phone } from 'lucide-react';
+import { Laptop, Palette, Gauge, ArrowRight, CheckCircle2, Zap } from 'lucide-react';
+import { EnquiryButton } from '../components/EnquiryButton';
 import { useLanguageStore } from '../store';
 import { translations } from '../translations';
 
@@ -121,9 +122,9 @@ export function CustomWebsite() {
             <p className="text-xl text-gray-200 max-w-3xl mx-auto mb-8">
               {t.hero.subtitle}
             </p>
-            <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2 mx-auto">
+            <EnquiryButton service={1} className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold flex items-center gap-2 mx-auto">
               {t.hero.startBuilding} <ArrowRight className="w-5 h-5" />
-            </button>
+            </EnquiryButton>
           </div>
         </div>
       </section>
@@ -288,17 +289,17 @@ export function CustomWebsite() {
           <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
             {t.pricing.ctaSubtitle}
           </p>
-          <button className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+          <EnquiryButton service={1} className="bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
             <Zap className="w-5 h-5" />
             {t.pricing.startTrial}
-          </button>
+          </EnquiryButton>
         </div>
       </section>
     </div>
   );
 }
 
-function FeatureItem({ icon, title, description }) {
+function FeatureItem({ icon, title, description }: { icon: JSX.Element; title: string; description: string }) {
   return (
     <div className="flex gap-4 items-start">
       <div className="bg-primary-50 p-2 rounded-lg text-primary-600">
